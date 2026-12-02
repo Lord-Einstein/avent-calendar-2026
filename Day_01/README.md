@@ -1,33 +1,33 @@
-# Codadvent - starters
+# Jour 1 — Le message sous la surface
 
-Squelettes prêts à l'emploi pour les exercices du calendrier de l'Avent [codadvent](https://codadvent.fr/).
+[← Retour au calendrier](../README.md) · [Voir l’énoncé sur codadvent.fr](https://codadvent.fr/?day=1)
 
-![Codadvent cover](img/cover.webp)
+## Le défi
 
-Chaque projet contient un `HelloWorld` dans le code de production (namespace `codadvent`) et **1 test automatisé** qui le vérifie : copiez le dossier de votre langage et remplacez le `HelloWorld` par votre exercice du jour.
+Une feuille contient une suite de groupes de `0` et de `1`. Chaque groupe représente un octet ; il faut convertir ces octets en caractères pour révéler le message caché.
 
-| Langage | Dossier | Outils de test | Lancer les tests |
-|---|---|---|---|
-| C | [`c/`](c) | `assert.h` (Make ou CMake) | `make test` |
-| COBOL | [`cobol/`](cobol/README.md) | GnuCOBOL 3 (`cobc`) + programme de test (Make) | `make test` |
-| C# | [`csharp/`](csharp) | xUnit (.NET 10) | `dotnet test` |
-| Java | [`java/`](java) | JUnit 5 + AssertJ (Java 25) | `mvn test` |
-| PHP | [`php/`](php) | Pest | `composer install && composer test` |
-| TypeScript | [`typescript/`](typescript) | Vite + Vitest | `npm install && npm test` |
-| Python | [`python/`](python) | pytest | `python3 -m venv .venv && .venv/bin/pip install -e ".[test]" && .venv/bin/pytest` |
-| Scala | [`scala/`](scala) | ScalaTest (Scala 3, sbt) | `sbt test` |
-| Kotlin | [`kotlin/`](kotlin) | JUnit 5 + AssertJ (Maven) | `mvn test` |
-| Rust | [`rust/`](rust) | `cargo test` (test d'intégration dans `tests/`) | `cargo test` |
+## Langage utilisé
 
-## Le namespace `codadvent` selon le langage
-- **C** : pas de namespace, les fonctions sont préfixées : `codadvent_hello_world()`.
-- **COBOL** : pas de namespace, le sous-programme est préfixé : `CALL "CODADVENT-HELLO-WORLD" USING WS-RESULT`. Installation sous Windows, macOS et Linux : voir [`cobol/README.md`](cobol/README.md).
-- **C#** : `namespace Codadvent;` (PascalCase, convention .NET).
-- **Java** : `package codadvent;`.
-- **PHP** : `namespace Codadvent;` (PascalCase, convention PSR-4).
-- **TypeScript** : `export namespace codadvent { ... }` dans `src/helloWorld.ts`.
-- **Python** : package `codadvent` (`from codadvent.hello_world import say_hello`).
-- **Scala / Kotlin** : `package codadvent`.
-- **Rust** : la crate s'appelle `codadvent` (`use codadvent::hello_world::say_hello;`).
+**TypeScript**, avec les API natives de Node.js pour lire le fichier et décoder les octets.
 
-Les fichiers générés (builds, dépendances, venv...) sont ignorés par le [`.gitignore`](.gitignore) du dossier.
+## Démarche
+
+La solution dans [`typescript/src/main.ts`](typescript/src/main.ts) suit ces étapes :
+
+1. Chercher le fichier `message` dans le dossier du jour.
+2. Séparer son contenu en groupes binaires avec les espaces comme séparateurs.
+3. Convertir chaque groupe en nombre en base 2 (`parseInt(groupe, 2)`).
+4. Construire un `Uint8Array` à partir des nombres, puis décoder les octets avec `TextDecoder("utf-8")`.
+
+Le message obtenu commence par « Cher·e ami·e, » et révèle le contexte de l’aventure de cette année.
+
+## Astuces et notions à retenir
+
+- **Un groupe de 8 bits forme un octet.** `parseInt(..., 2)` interprète une chaîne en base 2 ; il ne décode pas directement du texte.
+- **Garder les octets ensemble avant de décoder.** Le message est en UTF-8 : une lettre accentuée peut occuper plusieurs octets. Les convertir séparément en caractères donne un résultat incorrect.
+- **Nettoyer et découper l’entrée avec soin.** `trim()` enlève les espaces aux extrémités et `split(/\s+/)` tolère plusieurs espaces ou retours à la ligne entre les groupes.
+- **Vérifier la représentation attendue.** L’énoncé évoque la table ASCII, mais les caractères accentués du message nécessitent un décodage UTF-8.
+
+## À retenir
+
+Une chaîne binaire n’est qu’une représentation de données. Pour retrouver le texte, il faut connaître la taille des groupes et l’encodage utilisé : ici, des octets de 8 bits décodés en UTF-8.
