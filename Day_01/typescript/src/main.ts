@@ -11,29 +11,27 @@ async function findFileByName(rootDir: string, targetFileName: string): Promise<
 
 async function returnFileContent(name: string): Promise<string> {
 
-  const filePath = await findFileByName("../../../Day_01", name);
-  const fileContent = await readFile(filePath.toString(), "utf-8");
-
-  // console.log(fileContent);
-  return fileContent;
+  const matches = await findFileByName("../../../Day_01", name);
+  if(matches.length === 0) throw new Error(`Fichier "${name}" introuvable dans le dossier Day_01`);
+ 
+  return readFile(matches[0], "utf-8");
 }
 
 function splitOctet(fileContent: string) : string[] {
-  return fileContent.split(" ");
+  return fileContent.trim().split(/\s+/);
 }
-
-
 
 function convertToDecimal(input: string[]) : number[] {
   return input.map((element) => parseInt(element, 2));
 }
 
-function converToChar(input: number[]) : string[] {
-  return input.map((element) => String.fromCharCode(element));
+function converToText(input: number[]) : string {
+  const byteArray = new Uint8Array(input);
+  return new TextDecoder("utf-8").decode(byteArray);
 }
 
 console.log(
-  converToChar(
+  converToText(
     convertToDecimal(
       splitOctet(
         await returnFileContent("message")
@@ -42,8 +40,6 @@ console.log(
   )
 );
 
-// const charCode = parseInt("01000001", 2); // 65
-// const char = String.fromCharCode(charCode); // "A"
 
 
 
