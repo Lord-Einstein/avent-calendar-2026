@@ -2,6 +2,8 @@
 
 [← Retour au calendrier](../README.md) · [Voir l’énoncé sur codadvent.fr](https://codadvent.fr/?day=12)
 
+[↗ Tester la page 404 en ligne](https://lord-einstein.github.io/avent-calendar-2026/Day_12/)
+
 ## Le défi
 
 Construire une page 404, avec un composant indépendant ( **Web Component**)... je suis donc parti sur un rover(robot) comme élément réutilisable. Le but technique pour moi est de réunir son illustration, ses styles et son comportement dans un élément autonome, plutôt que de laisser sa logique dispersée dans toute la page.

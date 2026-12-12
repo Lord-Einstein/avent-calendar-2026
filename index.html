@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070912" />
+    <title>CODAdvent 2026 — Expériences</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #070912;
+        color: #f4f4fa;
+      }
+
+      body {
+        box-sizing: border-box;
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 2rem;
+        place-items: center;
+      }
+
+      main {
+        width: min(100%, 42rem);
+      }
+
+      .eyebrow {
+        color: #9da2bd;
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin-block: 0.5rem;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+      }
+
+      main > p {
+        color: #b7bad0;
+        line-height: 1.6;
+      }
+
+      a {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid #383b55;
+        border-radius: 1rem;
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      a:hover,
+      a:focus-visible {
+        transform: translateY(-2px);
+        border-color: #9d8aff;
+      }
+
+      a span {
+        color: #b7aaff;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Calendrier de l’Avent du code · 2026</p>
+      <h1>Les expériences</h1>
+      <p>Choisissez un défi pour découvrir sa création interactive.</p>
+      <a href="./Day_12/">
+        <strong>Jour 12 — Le rover encapsulé</strong>
+        <span>Ouvrir ↗</span>
+      </a>
+    </main>
+  </body>
+</html>

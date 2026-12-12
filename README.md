@@ -25,6 +25,7 @@ Un rover autonome suit le curseur au cœur d’une cinématique 404. Le défi me
 
 - **Langages utilisés :** TypeScript, HTML et CSS
 - **À retenir :** Custom Elements, Shadow DOM, SVG et animation avec `requestAnimationFrame`
+- **Tester la page 404 :** [Lancer l’expérience](https://lord-einstein.github.io/avent-calendar-2026/Day_12/)
 - **Détails et solution :** [Lire le README du jour 12](Day_12/README.md)
 - **Énoncé officiel :** [codadvent.fr — jour 12](https://codadvent.fr/?day=12)
 
