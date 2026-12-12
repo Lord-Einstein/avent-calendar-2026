@@ -1,4 +1,9 @@
 :host {
+  --chassis-tilt: 0deg;
+  --chassis-lift: 0px;
+  --head-turn: 0deg;
+  --arm-sway: 0deg;
+
   display: block;
   width: min(100%, 40rem);
   margin-inline: auto;
@@ -32,16 +37,90 @@ svg {
   overflow: visible;
 }
 
+.ground-shadow {
+  fill: #050610;
+  opacity: 0.72;
+  filter: blur(7px);
+}
+
+.chassis {
+  transform-box: view-box;
+  transform-origin: 48.4% 61.5%;
+  transform: translateY(var(--chassis-lift)) rotate(var(--chassis-tilt));
+}
+
+.head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: rotate(var(--head-turn));
+}
+
+.head-float {
+  transform-box: view-box;
+  animation: idle-head-float 3.8s ease-in-out infinite;
+}
+
+@keyframes idle-head-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.rescue-arm {
+  transform-box: view-box;
+  transform-origin: 58.3% 54.6%;
+  transform: rotate(var(--arm-sway));
+}
+
+.neck-strut {
+  fill: none;
+  stroke: #8994ad;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.neck-joint {
+  fill: url(#panel);
+  stroke: #9baccc;
+  stroke-width: 2;
+}
+
+.neck-light {
+  stroke: #bdff37;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
 .wheel {
-  fill: #090b18;
+  fill: url(#tire);
   stroke: #8994ad;
   stroke-width: 8;
 }
 
+.wheel-tread {
+  fill: none;
+  stroke: #737f99;
+  stroke-width: 3;
+  stroke-dasharray: 3 7;
+  opacity: 0.75;
+}
+
 .wheel-core {
-  fill: #252d41;
+  fill: #303a50;
   stroke: #bdff37;
   stroke-width: 4;
+}
+
+.wheel-hub {
+  fill: url(#hub);
+  stroke: #dce5fa;
+  stroke-width: 2;
 }
 
 .shell {
@@ -51,10 +130,46 @@ svg {
   stroke-linejoin: round;
 }
 
+.shell-highlight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.3;
+}
+
 .panel {
-  fill: #222b3e;
+  fill: url(#panel);
   stroke: #8290aa;
   stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.panel-highlight {
+  fill: none;
+  stroke: #dce5fa;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.status-line {
+  fill: none;
+  stroke: #bdff37;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.status-light {
+  fill: #bdff37;
+  filter: drop-shadow(0 0 5px #bdff37);
+}
+
+.fastener {
+  fill: #bdc7dc;
+  stroke: #384258;
+  stroke-width: 2;
 }
 
 .arm {
@@ -65,10 +180,26 @@ svg {
   stroke-linejoin: round;
 }
 
+.claw {
+  filter: drop-shadow(0 0 3px #bdff3788);
+}
+
 .joint {
   fill: #20283a;
   stroke: #bdff37;
   stroke-width: 4;
+}
+
+.antenna {
+  fill: none;
+  stroke: #8994ad;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.antenna-light {
+  fill: #bdff37;
+  filter: drop-shadow(0 0 6px #bdff37);
 }
 
 .lens {
@@ -77,8 +208,24 @@ svg {
   stroke-width: 5;
 }
 
+.lens-ring {
+  fill: none;
+  stroke: #aab8d4;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.lens-reflection {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+
 .pupil {
   fill: #bdff37;
+  filter: drop-shadow(0 0 3px #bdff37aa);
 }
 
 .return-link {
@@ -140,6 +287,10 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .head-float {
+    animation: none;
+  }
+
   .return-link {
     transition: none;
   }

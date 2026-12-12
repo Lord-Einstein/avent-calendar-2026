@@ -115,12 +115,8 @@ class RoverCompanion extends HTMLElement {
     this.glintX += (this.targetX - this.glintX) * glintEasing;
     this.glintY += (this.targetY - this.glintY) * glintEasing;
 
-    const gazeSettled =
-      Math.hypot(this.targetX - this.currentX, this.targetY - this.currentY) <
-      SETTLED_DISTANCE;
-    const glintSettled =
-      Math.hypot(this.targetX - this.glintX, this.targetY - this.glintY) <
-      SETTLED_DISTANCE;
+    const gazeSettled = Math.hypot(this.targetX - this.currentX, this.targetY - this.currentY) < SETTLED_DISTANCE;
+    const glintSettled = Math.hypot(this.targetX - this.glintX, this.targetY - this.glintY) < SETTLED_DISTANCE;
     const settled = gazeSettled && glintSettled;
 
     if (settled) {
@@ -130,6 +126,26 @@ class RoverCompanion extends HTMLElement {
       this.glintY = this.targetY;
       this.previousFrameTime = null;
     }
+
+    const horizontalLook = this.currentX / MAX_GAZE_OFFSET;
+    const verticalLook = this.currentY / MAX_GAZE_OFFSET;
+
+    this.style.setProperty(
+      "--head-turn",
+      `${(horizontalLook * 3.5).toFixed(2)}deg`,
+    );
+    this.style.setProperty(
+      "--chassis-tilt",
+      `${(-horizontalLook * 1.2).toFixed(2)}deg`,
+    );
+    this.style.setProperty(
+      "--chassis-lift",
+      `${(verticalLook * 1.5).toFixed(2)}px`,
+    );
+    this.style.setProperty(
+      "--arm-sway",
+      `${(-verticalLook * 2).toFixed(2)}deg`,
+    );
 
     this.gaze.setAttribute(
       "transform",
