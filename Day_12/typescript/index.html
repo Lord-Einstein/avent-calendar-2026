@@ -9,10 +9,11 @@
     <link rel="stylesheet" href="/src/cinematic.css" />
   </head>
   <body>
-    <main id="experience" class="experience" data-phase="dialogue">
-      <canvas id="fall-field" class="fall-field" aria-hidden="true"></canvas>
-      <div class="fall-streaks" aria-hidden="true"></div>
-      <p class="fall-404" aria-hidden="true">404</p>
+    <main id="experience" class="experience" data-phase="boot">
+      <div class="fall-world" aria-hidden="true">
+        <p class="fall-404">404</p>
+        <canvas id="fall-field" class="fall-field"></canvas>
+      </div>
 
       <div class="ambient-orbits" aria-hidden="true">
         <span class="ambient-orbit ambient-orbit--far"></span>
@@ -25,12 +26,20 @@
       </div>
 
       <div class="signal-screen" aria-hidden="true">
-        <span class="signal-noise"></span>
-        <p class="signal-glitch">404</p>
-        <span class="signal-fragment signal-fragment--one">4</span>
-        <span class="signal-fragment signal-fragment--two">0</span>
-        <span class="signal-fragment signal-fragment--three">4</span>
-        <span class="signal-label">SIGNAL LOST // RECONNECTING</span>
+        <div class="signal-shards">
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+          <span class="signal-shard"></span>
+        </div>
       </div>
 
       <section class="landing-scene" aria-label="Rencontre avec le rover de secours">
@@ -42,11 +51,11 @@
         </header>
 
         <div class="rover-reveal">
-          <rover-companion id="rover" mood="greeting"></rover-companion>
+          <rover-companion id="rover"></rover-companion>
         </div>
 
         <section id="rover-bubble" class="dialog-bubble" aria-labelledby="dialog-title">
-          <p id="dialog-title" class="dialog-eyebrow">ROVER-01 <span aria-hidden="true">•</span> MESSAGE DE SECOURS</p>
+          <p id="dialog-title" class="dialog-eyebrow">CODA_ Bot. <span aria-hidden="true">•</span> MESSAGE DE SECOURS</p>
           <p class="dialog-message">
             <span id="rover-message-text" aria-hidden="true"></span>
             <span class="typing-cursor" aria-hidden="true"></span>
@@ -75,10 +84,10 @@
           aria-labelledby="choice-title"
           aria-describedby="choice-description"
         >
-          <p class="choice-eyebrow">SIGNAL STABLE <span aria-hidden="true">•</span> ROVER-01</p>
-          <h2 id="choice-title">Votre choix</h2>
+          <!-- <p class="choice-eyebrow"><span aria-hidden="true">•</span> CODA_ Bot</p> -->
+          <h2 id="choice-title">Votre choix !</h2>
           <p id="choice-description" class="choice-description">
-            Je peux vous ramener. Ou vous pouvez poursuivre votre chute.
+            Revenez à la réalité... Ou poursuivez votre chute.
           </p>
           <div class="choice-actions">
             <button id="accept-choice" class="choice-button choice-button--accept" data-choice="accept" type="button">

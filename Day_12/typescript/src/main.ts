@@ -1,10 +1,13 @@
 import "./rover-companion";
+import { FallScene } from "./fall-scene";
 
 const HOME_URL = "https://codadvent.fr/";
 const MESSAGE =
   "Vous avez perdu votre chemin… mais j’ai trouvé une faille dans la matrice pour vous ramener dans la bonne dimension. Vous me faites confiance ?";
 
 const experience = document.querySelector<HTMLElement>("#experience");
+const fallCanvas = document.querySelector<HTMLCanvasElement>("#fall-field");
+const rover = document.querySelector<HTMLElement>("#rover");
 const messageText = document.querySelector<HTMLElement>("#rover-message-text");
 const accessibleMessage = document.querySelector<HTMLElement>(
   "#rover-message-accessible",
@@ -17,6 +20,8 @@ const fleeLink = document.querySelector<HTMLAnchorElement>("#flee-cta");
 
 if (
   !experience ||
+  !fallCanvas ||
+  !rover ||
   !messageText ||
   !accessibleMessage ||
   !choicePrompt ||
@@ -28,11 +33,30 @@ if (
   throw new Error("La scène de rencontre du rover est incomplète.");
 }
 
+const fallScene = new FallScene(fallCanvas);
+
 type Choice = "accept" | "refuse";
-type ExperiencePhase = "dialogue" | "choice" | "endless-fall" | "exit";
+type ExperiencePhase =
+  | "boot"
+  | "signal-breakup"
+  | "fall"
+  | "impact"
+  | "reveal"
+  | "dialogue"
+  | "choice"
+  | "endless-fall"
+  | "exit";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let phase: ExperiencePhase = "dialogue";
+let phase: ExperiencePhase = "boot";
+
+const setPhase = (nextPhase: ExperiencePhase): void => {
+  phase = nextPhase;
+  experience.dataset.phase = nextPhase;
+};
+
+const isParallaxPhase = (): boolean =>
+  phase === "dialogue" || phase === "choice";
 
 let targetX = 0;
 let targetY = 0;
@@ -83,7 +107,7 @@ const scheduleParallax = (): void => {
 };
 
 const handlePointerMove = (event: PointerEvent): void => {
-  if (reducedMotion.matches) return;
+  if (reducedMotion.matches || !isParallaxPhase()) return;
 
   const bounds = experience.getBoundingClientRect();
   if (bounds.width === 0 || bounds.height === 0) return;
@@ -103,7 +127,9 @@ const resetParallax = (): void => {
 };
 
 experience.addEventListener("pointermove", handlePointerMove);
-experience.addEventListener("pointerleave", resetParallax);
+experience.addEventListener("pointerleave", () => {
+  if (isParallaxPhase()) resetParallax();
+});
 reducedMotion.addEventListener("change", (event) => {
   if (!event.matches) return;
 
@@ -125,8 +151,7 @@ const delay = (duration: number): Promise<void> =>
 const showChoices = (): void => {
   if (phase !== "dialogue" || choicePrompt.hidden) return;
 
-  phase = "choice";
-  experience.dataset.phase = phase;
+  setPhase("choice");
   choicePrompt.hidden = true;
   choiceOverlay.hidden = false;
   choiceOverlay.setAttribute("aria-hidden", "false");
@@ -157,8 +182,8 @@ const handleChoice = (choice: Choice): void => {
   if (phase !== "choice") return;
 
   if (choice === "accept") {
-    phase = "exit";
-    experience.dataset.phase = phase;
+    setPhase("exit");
+    fallScene.stop();
     acceptButton.disabled = true;
     refuseButton.disabled = true;
     window.setTimeout(
@@ -168,8 +193,9 @@ const handleChoice = (choice: Choice): void => {
     return;
   }
 
-  phase = "endless-fall";
-  experience.dataset.phase = phase;
+  resetParallax();
+  setPhase("endless-fall");
+  fallScene.start();
   choiceOverlay.hidden = true;
   choiceOverlay.setAttribute("aria-hidden", "true");
   fleeLink.hidden = false;
@@ -206,4 +232,28 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-void typeMessage();
+const runOpeningSequence = async (): Promise<void> => {
+  rover.removeAttribute("mood");
+  setPhase("boot");
+  await delay(reducedMotion.matches ? 0 : 350);
+
+  setPhase("signal-breakup");
+  await delay(reducedMotion.matches ? 0 : 900);
+
+  setPhase("fall");
+  fallScene.start();
+  await delay(reducedMotion.matches ? 0 : 2600);
+
+  setPhase("impact");
+  rover.setAttribute("mood", "greeting");
+  await delay(reducedMotion.matches ? 0 : 850);
+  fallScene.stop();
+
+  setPhase("reveal");
+  await delay(reducedMotion.matches ? 0 : 450);
+
+  setPhase("dialogue");
+  await typeMessage();
+};
+
+void runOpeningSequence();
