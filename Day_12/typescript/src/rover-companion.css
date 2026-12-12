@@ -57,18 +57,41 @@ svg {
 
 .head-float {
   transform-box: view-box;
+  transform: translateY(-20px);
   animation: idle-head-float 3.8s ease-in-out infinite;
 }
 
 @keyframes idle-head-float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(-20px);
   }
 
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-26px);
   }
+}
+
+.hover-field {
+  fill: none;
+  stroke: #bdff37;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.65;
+  filter: drop-shadow(0 0 5px #bdff37);
+}
+
+.hover-pad {
+  fill: url(#panel);
+  stroke: #9baccc;
+  stroke-width: 2;
+}
+
+.head-magnet {
+  stroke: #bdff37;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
 }
 
 .rescue-arm {
@@ -228,6 +251,28 @@ svg {
   filter: drop-shadow(0 0 3px #bdff37aa);
 }
 
+.optics {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: camera-blink 6.8s ease-in-out infinite;
+}
+
+@keyframes camera-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  94% {
+    transform: scaleY(0.08);
+  }
+
+  95% {
+    transform: scaleY(1);
+  }
+}
+
 .return-link {
   z-index: 1;
   grid-column: 1;
@@ -287,7 +332,8 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .head-float {
+  .head-float,
+  .optics {
     animation: none;
   }
 

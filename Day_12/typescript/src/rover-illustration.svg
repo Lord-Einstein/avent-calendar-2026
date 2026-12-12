@@ -76,11 +76,9 @@
     <circle class="fastener" cx="174" cy="315" r="4" />
     <circle class="fastener" cx="396" cy="315" r="4" />
 
-    <g class="head-coupler">
-      <path class="neck-strut" d="M286 232 V246 M334 232 V246" />
-      <rect class="neck-joint" x="295" y="233" width="30" height="16" rx="6" />
-      <path class="neck-light" d="M302 244 H318" />
-    </g>
+    <path class="hover-field" d="M278 238 Q310 230 342 238" />
+    <rect class="hover-pad" x="270" y="235" width="18" height="6" rx="3" />
+    <rect class="hover-pad" x="332" y="235" width="18" height="6" rx="3" />
   </g>
 
   <g class="head-float">
@@ -90,6 +88,7 @@
         d="M225 239 Q210 205 222 158 Q235 116 280 108 H350 Q390 117 399 158 Q408 198 382 239 Z"
       />
       <path class="shell-highlight" d="M235 170 Q240 122 281 116 H347" />
+      <path class="head-magnet" d="M278 235 H342" />
       <path class="antenna" d="M328 111 L350 76" />
       <circle class="antenna-light" cx="354" cy="70" r="10" />
 
@@ -97,9 +96,11 @@
       <circle class="lens-ring" cx="310" cy="174" r="39" />
       <path class="lens-reflection" d="M284 153 Q296 145 311 146" />
       <g class="gaze">
-        <circle class="pupil" cx="310" cy="174" r="14" />
-        <g class="glint">
-          <circle cx="314" cy="170" r="4" fill="#fff" opacity="0.9" />
+        <g class="optics">
+          <circle class="pupil" cx="310" cy="174" r="14" />
+          <g class="glint">
+            <circle cx="314" cy="170" r="4" fill="#fff" opacity="0.9" />
+          </g>
         </g>
       </g>
     </g>
