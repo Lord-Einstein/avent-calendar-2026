@@ -55,6 +55,10 @@
   <circle cx="354" cy="70" r="10" fill="#bdff37" />
 
   <circle class="lens" cx="310" cy="174" r="51" />
-  <circle class="pupil" cx="322" cy="169" r="14" />
-  <circle cx="328" cy="163" r="5" fill="#fff" opacity="0.9" />
+  <g class="gaze">
+    <circle class="pupil" cx="310" cy="174" r="14" />
+    <g class="glint">
+      <circle cx="314" cy="170" r="4" fill="#fff" opacity="0.9" />
+    </g>
+  </g>
 </svg>
