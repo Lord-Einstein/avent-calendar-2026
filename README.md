@@ -17,3 +17,15 @@ Une suite de nombres binaires cache un message. Il faut regrouper les bits en oc
 - **Énoncé officiel :** [codadvent.fr — jour 1](https://codadvent.fr/?day=1)
 
 </details>
+
+<details>
+<summary><strong>Jour 12 — Le rover encapsulé</strong> · TypeScript</summary>
+
+Un rover autonome suit le curseur au cœur d’une cinématique 404. Le défi met en pratique les Web Components et l’encapsulation du comportement et des styles.
+
+- **Langages utilisés :** TypeScript, HTML et CSS
+- **À retenir :** Custom Elements, Shadow DOM, SVG et animation avec `requestAnimationFrame`
+- **Détails et solution :** [Lire le README du jour 12](Day_12/README.md)
+- **Énoncé officiel :** [codadvent.fr — jour 12](https://codadvent.fr/?day=12)
+
+</details>

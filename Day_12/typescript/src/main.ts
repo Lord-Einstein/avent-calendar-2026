@@ -1,7 +1,7 @@
 import "./rover-companion";
 import { FallScene } from "./fall-scene";
 
-const HOME_URL = "https://codadvent.fr/";
+const HOME_URL = "https://www.coda.school/";
 const MESSAGE =
   "Vous avez perdu votre chemin… mais j’ai trouvé une faille dans la matrice pour vous ramener dans la bonne dimension. Vous me faites confiance ?";
 
@@ -223,9 +223,6 @@ window.addEventListener("keydown", (event) => {
       event.preventDefault();
       acceptButton.focus();
     }
-  } else if (event.key === "Enter") {
-    event.preventDefault();
-    handleChoice("accept");
   } else if (event.key === "Escape") {
     event.preventDefault();
     handleChoice("refuse");
@@ -245,6 +242,7 @@ const runOpeningSequence = async (): Promise<void> => {
   await delay(reducedMotion.matches ? 0 : 2600);
 
   setPhase("impact");
+  fallScene.pause();
   rover.setAttribute("mood", "greeting");
   await delay(reducedMotion.matches ? 0 : 850);
   fallScene.stop();

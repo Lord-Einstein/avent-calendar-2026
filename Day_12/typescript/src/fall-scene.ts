@@ -63,7 +63,7 @@ export class FallScene {
     this.frameId = requestAnimationFrame(this.draw);
   }
 
-  stop(): void {
+  pause(): void {
     this.active = false;
     if (this.frameId !== null) {
       cancelAnimationFrame(this.frameId);
@@ -71,6 +71,10 @@ export class FallScene {
     }
 
     this.previousTime = null;
+  }
+
+  stop(): void {
+    this.pause();
     this.context.clearRect(0, 0, this.width, this.height);
   }
 

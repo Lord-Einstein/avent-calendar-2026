@@ -11,8 +11,8 @@
   <body>
     <main id="experience" class="experience" data-phase="boot">
       <div class="fall-world" aria-hidden="true">
-        <p class="fall-404">404</p>
-        <canvas id="fall-field" class="fall-field"></canvas>
+        <p class="fall-404" aria-hidden="true">404</p>
+        <canvas id="fall-field" class="fall-field" aria-hidden="true"></canvas>
       </div>
 
       <div class="ambient-orbits" aria-hidden="true">
@@ -47,6 +47,9 @@
 
         <header class="landing-heading">
           <h1 id="stable-title">404</h1>
+          <p class="void-message--landing">
+            Ici, c’est le néant et ce que vous cherchez n’est pas ici !
+          </p>
           <p class="not-found">NOT FOUND</p>
         </header>
 
@@ -54,8 +57,11 @@
           <rover-companion id="rover"></rover-companion>
         </div>
 
-        <section id="rover-bubble" class="dialog-bubble" aria-labelledby="dialog-title">
-          <p id="dialog-title" class="dialog-eyebrow">CODA_ Bot. <span aria-hidden="true">•</span> MESSAGE DE SECOURS</p>
+        <section
+          id="rover-bubble"
+          class="dialog-bubble"
+          aria-label="Message du robot"
+        >
           <p class="dialog-message">
             <span id="rover-message-text" aria-hidden="true"></span>
             <span class="typing-cursor" aria-hidden="true"></span>
@@ -115,7 +121,7 @@
       <a
         id="flee-cta"
         class="choice-button choice-button--escape"
-        href="https://codadvent.fr/"
+        href="https://www.coda.school/"
         hidden
       >
         Fuir le néant <span aria-hidden="true">↗</span>

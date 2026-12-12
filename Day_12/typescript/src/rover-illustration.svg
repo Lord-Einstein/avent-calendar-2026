@@ -1,5 +1,4 @@
-<svg viewBox="0 0 640 520" role="img" aria-labelledby="rover-title rover-description">
-  <title id="rover-title">Rover de secours</title>
+<svg viewBox="0 0 640 520" role="img" aria-label="Rover de secours" aria-describedby="rover-description">
   <desc id="rover-description">
     Un petit rover blindé équipé d’un œil-caméra, de roues et d’un bras articulé.
   </desc>

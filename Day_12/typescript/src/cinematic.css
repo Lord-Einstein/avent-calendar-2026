@@ -68,14 +68,35 @@
 .fall-world {
   z-index: 2;
   inset: -2%;
+  isolation: isolate;
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
+.fall-world::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 8% 18%, #dcecff 0 1.4px, transparent 2px),
+    radial-gradient(circle at 18% 72%, #bdff37 0 1.8px, transparent 2.5px),
+    radial-gradient(circle at 27% 31%, #dcecff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 36% 84%, #dcecff 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 47% 14%, #bdff37 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 57% 77%, #dcecff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 68% 24%, #dcecff 0 1.8px, transparent 2.5px),
+    radial-gradient(circle at 76% 88%, #bdff37 0 1.3px, transparent 2px),
+    radial-gradient(circle at 86% 43%, #dcecff 0 1.4px, transparent 2.1px),
+    radial-gradient(circle at 94% 16%, #bdff37 0 1.8px, transparent 2.5px);
+  content: "";
+  opacity: 0.72;
+  pointer-events: none;
+}
+
 .fall-field {
-  z-index: 1;
+  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -83,7 +104,7 @@
 }
 
 .fall-404 {
-  z-index: 0;
+  z-index: 1;
   top: 50%;
   left: 50%;
   margin: 0;
@@ -212,6 +233,7 @@
   z-index: 1;
   top: clamp(1.75rem, 5vh, 3.5rem);
   left: 50%;
+  width: min(90vw, 48rem);
   transform: translateX(-50%);
 }
 
@@ -224,10 +246,18 @@
 }
 
 .not-found {
-  margin: 0.85rem 0 0 0.3rem;
+  margin: 0.55rem 0 0 0.3rem;
   color: var(--acid);
   font: 700 0.64rem/1.2 ui-monospace, monospace;
   letter-spacing: 0.34em;
+}
+
+.void-message--landing {
+  max-width: 42rem;
+  margin: 0.65rem auto 0;
+  color: #c8d2e8;
+  font: 500 clamp(0.72rem, 1.15vw, 0.92rem) / 1.4 system-ui, sans-serif;
+  text-wrap: balance;
 }
 
 .rover-reveal {
@@ -252,7 +282,7 @@
 .dialog-bubble {
   position: absolute;
   z-index: 2;
-  top: clamp(8rem, 15vh, 12rem);
+  top: clamp(11rem, 24vh, 15rem);
   right: clamp(1.5rem, 8vw, 8rem);
   width: min(34rem, 43vw);
   padding: clamp(1.15rem, 2.2vw, 1.65rem);
@@ -300,20 +330,9 @@
   animation: bubble-deploy 720ms cubic-bezier(0.16, 0.82, 0.22, 1) both;
 }
 
-.dialog-eyebrow {
-  margin: 0;
-  color: var(--acid);
-  font: 700 0.65rem/1.4 ui-monospace, monospace;
-  letter-spacing: 0.13em;
-}
-
-.dialog-eyebrow span {
-  color: #91a0bf;
-}
-
 .dialog-message {
   min-height: 4.8em;
-  margin: 0.75rem 0 0;
+  margin: 0;
   color: #f2f5ff;
   font: 500 clamp(0.98rem, 1.5vw, 1.18rem)/1.62 system-ui, sans-serif;
 }
@@ -680,10 +699,7 @@ kbd {
   visibility: visible;
 }
 
-.experience[data-phase="signal-breakup"] .fall-404 {
-  opacity: 0.76;
-}
-
+.experience[data-phase="signal-breakup"] .fall-404,
 .experience[data-phase="fall"] .fall-404,
 .experience[data-phase="endless-fall"] .fall-404 {
   opacity: 0.3;
@@ -859,7 +875,6 @@ kbd {
 @keyframes fall-world-land {
   to {
     opacity: 0;
-    filter: blur(0.8rem);
     transform: translate3d(0, 5vh, 0) scale(1.08);
   }
 }
@@ -917,7 +932,7 @@ kbd {
   }
 
   .rover-reveal {
-    top: 60%;
+    top: 78%;
     width: min(94vw, 30rem);
   }
 
@@ -926,7 +941,7 @@ kbd {
   }
 
   .dialog-bubble {
-    top: clamp(6.8rem, 15vh, 9.5rem);
+    top: clamp(10.5rem, 27vh, 13.5rem);
     right: 0;
     left: 0;
     width: min(90vw, 34rem);
@@ -1001,7 +1016,7 @@ kbd {
   }
 
   .dialog-bubble {
-    top: 7rem;
+    top: 10.5rem;
   }
 }
 
