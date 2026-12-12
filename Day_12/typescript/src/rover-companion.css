@@ -1,0 +1,146 @@
+:host {
+  display: block;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.scene {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0.5rem 0 1.5rem;
+  justify-items: center;
+}
+
+.scene::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 8% 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #592cff88, transparent 70%);
+  content: "";
+  filter: blur(1.5rem);
+}
+
+svg {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wheel {
+  fill: #090b18;
+  stroke: #8994ad;
+  stroke-width: 8;
+}
+
+.wheel-core {
+  fill: #252d41;
+  stroke: #bdff37;
+  stroke-width: 4;
+}
+
+.shell {
+  fill: url(#shell);
+  stroke: #dce5fa;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.panel {
+  fill: #222b3e;
+  stroke: #8290aa;
+  stroke-width: 3;
+}
+
+.arm {
+  fill: none;
+  stroke: #8994ad;
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.joint {
+  fill: #20283a;
+  stroke: #bdff37;
+  stroke-width: 4;
+}
+
+.lens {
+  fill: url(#lens);
+  stroke: #e4ecff;
+  stroke-width: 5;
+}
+
+.pupil {
+  fill: #bdff37;
+}
+
+.return-link {
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 2;
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  justify-self: center;
+  margin-top: clamp(-2.75rem, -6vw, -1.25rem);
+  padding: 0.8rem 1rem;
+  border: 1px solid #bdff37;
+  border-radius: 999px;
+  background: #0b0d1b;
+  box-shadow: 0 0 1.5rem #bdff3733;
+  color: #f5f7ff;
+  font: 700 0.7rem/1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.return-link span:last-child {
+  color: #bdff37;
+}
+
+.return-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 2rem #bdff3766;
+}
+
+.return-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+figcaption {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 30rem;
+  margin-top: 0.75rem;
+  color: #bdc3d5;
+  font: 0.85rem/1.6 system-ui, sans-serif;
+  text-align: center;
+}
+
+.signal {
+  color: #bdff37;
+  font: 700 0.7rem/1.5 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 520px) {
+  .return-link {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .return-link {
+    transition: none;
+  }
+}

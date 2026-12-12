@@ -1,33 +1,29 @@
+import roverStyles from "./rover-companion.css?inline";
+import roverIllustration from "./rover-illustration.svg?raw";
+
 class RoverCompanion extends HTMLElement {
-    constructor() {
-        super();
+  constructor() {
+    super();
 
-        const shadow = this.attachShadow({mode: "open"});
-        shadow.innerHTML = `
-            <style>
-                :host {
-                display: block;
-                }
+    const shadow = this.attachShadow({ mode: "open" });
+    shadow.innerHTML = `
+      <style>${roverStyles}</style>
 
-                .unit {
-                padding: 1rem 1.25rem;
-                border: 1px solid #bdff37;
-                border-radius: 1rem;
-                background: #141427;
-                color: #f5f7ff;
-                font: inherit;
-                }
+      <figure class="scene">
+        ${roverIllustration}
 
-                .unit p {
-                margin: 0;
-                }
-            </style>
+        <a class="return-link" href="https://codadvent.fr/">
+          <span>RETOUR À LA BASE</span>
+          <span aria-hidden="true">↗</span>
+        </a>
 
-            <div class="unit">
-                <p>Rover de secours : signal détecté.</p>
-            </div>
-        `;
-    }
+        <figcaption>
+          <span class="signal">ROVER // SIGNAL RÉTABLI</span><br />
+          « J’ai trouvé la sortie. Enfin, je crois. »
+        </figcaption>
+      </figure>
+    `;
+  }
 }
 
-customElements.define('rover-companion', RoverCompanion);
+customElements.define("rover-companion", RoverCompanion);
