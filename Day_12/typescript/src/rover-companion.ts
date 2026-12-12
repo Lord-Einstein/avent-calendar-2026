@@ -33,16 +33,6 @@ class RoverCompanion extends HTMLElement {
 
         <figure class="scene">
             ${roverIllustration}
-
-            <a class="return-link" href="https://codadvent.fr/">
-            <span>RETOUR À LA BASE</span>
-            <span aria-hidden="true">↗</span>
-            </a>
-
-            <figcaption>
-            <span class="signal">ROVER // SIGNAL RÉTABLI</span><br />
-            « J’ai trouvé la sortie. Enfin, je crois. »
-            </figcaption>
         </figure>
         `;
 
@@ -146,6 +136,11 @@ class RoverCompanion extends HTMLElement {
       "--arm-sway",
       `${(-verticalLook * 2).toFixed(2)}deg`,
     );
+
+    this.style.setProperty("--orbit-x", `${(-horizontalLook * 4).toFixed(2)}px`);
+    this.style.setProperty("--orbit-y", `${(-verticalLook * 4).toFixed(2)}px`);
+    this.style.setProperty("--dust-x", `${(-horizontalLook * 8).toFixed(2)}px`);
+    this.style.setProperty("--dust-y", `${(-verticalLook * 8).toFixed(2)}px`);
 
     this.gaze.setAttribute(
       "transform",

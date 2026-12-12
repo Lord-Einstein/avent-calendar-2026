@@ -34,6 +34,28 @@
     </radialGradient>
   </defs>
 
+  <g class="orbit-backdrop" aria-hidden="true">
+    <ellipse
+      class="orbit-track"
+      cx="320"
+      cy="260"
+      rx="274"
+      ry="204"
+      transform="rotate(-17 320 260)"
+    />
+    <ellipse
+      class="orbit-track orbit-track--secondary"
+      cx="320"
+      cy="260"
+      rx="246"
+      ry="181"
+      transform="rotate(21 320 260)"
+    />
+    <path class="orbit-arc" d="M72 324 A278 196 0 0 1 568 174" />
+    <circle class="orbit-beacon" cx="91" cy="158" r="5.5" />
+    <circle class="orbit-beacon orbit-beacon--dim" cx="548" cy="370" r="4" />
+  </g>
+
   <ellipse class="ground-shadow" cx="320" cy="435" rx="155" ry="22" />
 
   <g class="chassis">
@@ -49,16 +71,18 @@
     </g>
 
     <g class="rescue-arm">
-      <path class="arm" d="M373 284 C420 257 446 261 473 290" />
-      <circle class="joint" cx="425" cy="264" r="16" />
-      <path
-        class="claw"
-        d="M470 285 l20 -11 M470 285 l22 9"
-        fill="none"
-        stroke="#bdff37"
-        stroke-linecap="round"
-        stroke-width="8"
-      />
+      <g class="wave-arm">
+        <path class="arm" d="M373 284 C420 257 446 261 473 290" />
+        <circle class="joint" cx="425" cy="264" r="16" />
+        <path
+          class="claw"
+          d="M470 285 l20 -11 M470 285 l22 9"
+          fill="none"
+          stroke="#bdff37"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </g>
     </g>
 
     <path
@@ -104,5 +128,13 @@
         </g>
       </g>
     </g>
+  </g>
+
+  <g class="space-dust" aria-hidden="true">
+    <circle class="dust-speck" cx="62" cy="329" r="4.5" />
+    <circle class="dust-speck" cx="576" cy="197" r="3.5" />
+    <circle class="dust-speck" cx="111" cy="425" r="3" />
+    <path class="dust-cross" d="M536 107 v18 M527 116 h18" />
+    <path class="dust-cross dust-cross--dim" d="M84 207 v13 M77.5 213.5 h13" />
   </g>
 </svg>

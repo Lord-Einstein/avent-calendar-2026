@@ -1,19 +1,117 @@
 <!doctype html>
 <html lang="fr">
   <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>404 — Signal perdu</title>
-        <link rel="stylesheet" href="/src/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070912" />
+    <title>404 — Signal perdu</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/cinematic.css" />
   </head>
   <body>
-        <main>
-            <h1>404</h1>
-            <p id="status" role="status">Connexion au rover…</p>
-            <rover-companion>
-                
-            </rover-companion>
-        </main>
-        <script type="module" src="/src/main.ts"></script>
+    <main id="experience" class="experience" data-phase="dialogue">
+      <canvas id="fall-field" class="fall-field" aria-hidden="true"></canvas>
+      <div class="fall-streaks" aria-hidden="true"></div>
+      <p class="fall-404" aria-hidden="true">404</p>
+
+      <div class="ambient-orbits" aria-hidden="true">
+        <span class="ambient-orbit ambient-orbit--far"></span>
+        <span class="ambient-orbit ambient-orbit--near"></span>
+        <span class="ambient-orbit ambient-orbit--inner"></span>
+        <span class="ambient-star ambient-star--one"></span>
+        <span class="ambient-star ambient-star--two"></span>
+        <span class="ambient-star ambient-star--three"></span>
+        <span class="ambient-star ambient-star--four"></span>
+      </div>
+
+      <div class="signal-screen" aria-hidden="true">
+        <span class="signal-noise"></span>
+        <p class="signal-glitch">404</p>
+        <span class="signal-fragment signal-fragment--one">4</span>
+        <span class="signal-fragment signal-fragment--two">0</span>
+        <span class="signal-fragment signal-fragment--three">4</span>
+        <span class="signal-label">SIGNAL LOST // RECONNECTING</span>
+      </div>
+
+      <section class="landing-scene" aria-label="Rencontre avec le rover de secours">
+        <p class="depth-404" aria-hidden="true">404</p>
+
+        <header class="landing-heading">
+          <h1 id="stable-title">404</h1>
+          <p class="not-found">NOT FOUND</p>
+        </header>
+
+        <div class="rover-reveal">
+          <rover-companion id="rover" mood="greeting"></rover-companion>
+        </div>
+
+        <section id="rover-bubble" class="dialog-bubble" aria-labelledby="dialog-title">
+          <p id="dialog-title" class="dialog-eyebrow">ROVER-01 <span aria-hidden="true">•</span> MESSAGE DE SECOURS</p>
+          <p class="dialog-message">
+            <span id="rover-message-text" aria-hidden="true"></span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+          <span id="rover-message-accessible" class="sr-only" aria-live="polite"></span>
+          <button
+            id="choice-prompt"
+            class="choice-prompt"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="choice-overlay"
+            hidden
+          >
+            <span>Faire un choix</span>
+            <kbd>ENTER</kbd>
+            <span class="choice-prompt__arrow" aria-hidden="true">→</span>
+          </button>
+        </section>
+      </section>
+
+      <div id="choice-overlay" class="choice-overlay" aria-hidden="true" hidden>
+        <section
+          class="choice-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="choice-title"
+          aria-describedby="choice-description"
+        >
+          <p class="choice-eyebrow">SIGNAL STABLE <span aria-hidden="true">•</span> ROVER-01</p>
+          <h2 id="choice-title">Votre choix</h2>
+          <p id="choice-description" class="choice-description">
+            Je peux vous ramener. Ou vous pouvez poursuivre votre chute.
+          </p>
+          <div class="choice-actions">
+            <button id="accept-choice" class="choice-button choice-button--accept" data-choice="accept" type="button">
+              <span class="choice-button__icon" aria-hidden="true">↗</span>
+              <span>
+                <strong>Accepter son aide</strong>
+                <small>Retrouver la bonne dimension</small>
+              </span>
+            </button>
+            <button id="refuse-choice" class="choice-button choice-button--refuse" data-choice="refuse" type="button">
+              <span class="choice-button__icon" aria-hidden="true">↓</span>
+              <span>
+                <strong>Rester dans le néant</strong>
+                <small>Continuer la chute</small>
+              </span>
+            </button>
+          </div>
+          <p class="key-hints">
+            <span><kbd>ENTER</kbd> accepter</span>
+            <span><kbd>ESC</kbd> refuser</span>
+          </p>
+        </section>
+      </div>
+
+      <a
+        id="flee-cta"
+        class="choice-button choice-button--escape"
+        href="https://codadvent.fr/"
+        hidden
+      >
+        Fuir le néant <span aria-hidden="true">↗</span>
+      </a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
